@@ -160,6 +160,7 @@ export default function DashboardClient({ initialAttendees }: { initialAttendees
                     <select
                         value={selectedCompany}
                         onChange={(e) => setSelectedCompany(e.target.value)}
+                        suppressHydrationWarning
                         className="flex-1 sm:flex-none rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:bg-white/10 transition-colors [&>option]:bg-zinc-900 outline-none"
                     >
                         <option value="all">All Companies</option>

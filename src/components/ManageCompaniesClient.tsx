@@ -78,11 +78,12 @@ export default function ManageCompaniesClient({ initialCompanies }: { initialCom
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="rounded-2xl border border-white/10 bg-zinc-900/80 p-6 shadow-2xl">
                     <h3 className="text-lg font-semibold mb-4 text-zinc-300">Add New Company</h3>
-                    <form onSubmit={handleAddCompany} className="flex gap-3">
+                    <form onSubmit={handleAddCompany} className="flex gap-3" suppressHydrationWarning>
                         <input
                             name="name"
                             required
                             placeholder="Company Name"
+                            suppressHydrationWarning
                             className="flex-1 rounded-lg border-0 bg-white/5 py-2.5 px-4 text-white ring-1 ring-inset ring-white/10 placeholder:text-zinc-400 focus:ring-2 focus:ring-emerald-500 sm:text-sm transition-colors hover:bg-white/10 outline-none"
                         />
                         <button

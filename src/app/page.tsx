@@ -76,7 +76,7 @@ export default async function Home() {
           </div>
           <div className="flex items-center gap-4">
             {/* <span className="text-xs uppercase tracking-widest text-zinc-500 font-bold">Session Active</span> */}
-            <form action="/auth/logout" method="POST">
+            <form action="/auth/logout" method="POST" suppressHydrationWarning>
               <button className="rounded-full bg-white/5 px-4 py-1.5 text-xs font-semibold hover:bg-white/10 transition-colors">Sign Out</button>
             </form>
           </div>

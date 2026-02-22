@@ -131,7 +131,7 @@ export default function AttendancePage() {
                     <p className="mt-2 text-sm text-zinc-400">Welcome! Please provide your details to attend the event.</p>
                 </div>
 
-                <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+                <form onSubmit={handleSubmit} className="mt-8 space-y-6" suppressHydrationWarning>
                     <div className="space-y-4">
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
@@ -139,6 +139,7 @@ export default function AttendancePage() {
                                 <select
                                     id="company_name"
                                     name="company_name"
+                                    suppressHydrationWarning
                                     className="block w-full rounded-lg border-0 bg-white/5 py-3 px-3 text-white ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-indigo-500 sm:text-sm transition-colors [&>option]:bg-zinc-900"
                                 >
                                     <option value="">Select Company</option>
@@ -153,6 +154,7 @@ export default function AttendancePage() {
                                 <select
                                     id="numAttendees"
                                     value={numAttendees}
+                                    suppressHydrationWarning
                                     onChange={(e) => setNumAttendees(parseInt(e.target.value))}
                                     className="block w-full rounded-lg border-0 bg-white/5 py-3 px-3 text-white ring-1 ring-inset ring-white/10 focus:ring-2 focus:ring-indigo-500 sm:text-sm transition-colors [&>option]:bg-zinc-900"
                                 >
@@ -175,6 +177,7 @@ export default function AttendancePage() {
                                             <input
                                                 name={`guest_name_${i}`}
                                                 type="text"
+                                                suppressHydrationWarning
                                                 className="block w-full rounded-lg border-0 bg-white/5 py-2.5 px-3 text-white ring-1 ring-inset ring-white/10 placeholder:text-zinc-500 focus:ring-2 focus:ring-indigo-500 sm:text-sm transition-colors hover:bg-white/10"
                                                 placeholder="Full Name"
                                             />
@@ -183,6 +186,7 @@ export default function AttendancePage() {
                                             <input
                                                 name={`guest_contact_${i}`}
                                                 type="text"
+                                                suppressHydrationWarning
                                                 className="block w-full rounded-lg border-0 bg-white/5 py-2.5 px-3 text-white ring-1 ring-inset ring-white/10 placeholder:text-zinc-500 focus:ring-2 focus:ring-indigo-500 sm:text-sm transition-colors hover:bg-white/10"
                                                 placeholder="Phone or Email"
                                             />
@@ -198,6 +202,7 @@ export default function AttendancePage() {
                                 id="event_code"
                                 name="event_code"
                                 type="text"
+                                suppressHydrationWarning
                                 className="block w-full rounded-lg border-0 bg-white/5 py-3 px-4 text-white ring-1 ring-inset ring-white/10 placeholder:text-zinc-500 focus:ring-2 focus:ring-indigo-500 sm:text-sm transition-colors hover:bg-white/10"
                                 placeholder="XYZ-123"
                             />
@@ -209,6 +214,7 @@ export default function AttendancePage() {
                                 id="location"
                                 name="location"
                                 type="text"
+                                suppressHydrationWarning
                                 className="block w-full rounded-lg border-0 bg-white/5 py-3 px-4 text-white ring-1 ring-inset ring-white/10 placeholder:text-zinc-500 focus:ring-2 focus:ring-indigo-500 sm:text-sm transition-colors hover:bg-white/10"
                                 placeholder="Main Hall"
                             />

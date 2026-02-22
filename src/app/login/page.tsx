@@ -21,7 +21,7 @@ export default async function LoginPage(props: { searchParams: Promise<{ error?:
                         </div>
                     )}
                 </div>
-                <form className="mt-8 space-y-6" action="/auth/login" method="POST">
+                <form className="mt-8 space-y-6" action="/auth/login" method="POST" suppressHydrationWarning>
                     <div className="space-y-4 rounded-md shadow-sm">
                         <div>
                             <label htmlFor="username" className="sr-only">
@@ -33,6 +33,7 @@ export default async function LoginPage(props: { searchParams: Promise<{ error?:
                                 type="text"
                                 autoComplete="username"
                                 required
+                                suppressHydrationWarning
                                 className="relative block w-full rounded-lg border-0 bg-white/5 py-3 px-4 text-white ring-1 ring-inset ring-white/10 placeholder:text-zinc-500 focus:z-10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6"
                                 placeholder="Username"
                             />
@@ -47,6 +48,7 @@ export default async function LoginPage(props: { searchParams: Promise<{ error?:
                                 type="password"
                                 autoComplete="current-password"
                                 required
+                                suppressHydrationWarning
                                 className="relative block w-full rounded-lg border-0 bg-white/5 py-3 px-4 text-white ring-1 ring-inset ring-white/10 placeholder:text-zinc-500 focus:z-10 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:text-sm sm:leading-6"
                                 placeholder="Password"
                             />

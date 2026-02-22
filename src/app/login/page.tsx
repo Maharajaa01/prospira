@@ -1,3 +1,5 @@
+import Footer from '@/components/Footer'
+
 export default async function LoginPage(props: { searchParams: Promise<{ error?: string }> }) {
     const searchParams = await props.searchParams
     const error = searchParams.error
@@ -61,9 +63,7 @@ export default async function LoginPage(props: { searchParams: Promise<{ error?:
                     </div>
                 </form>
                 <div className="text-center text-sm">
-                    <p className="text-zinc-500">
-                        Restricted Access Area
-                    </p>
+                    <Footer />
                 </div>
             </div>
         </div>

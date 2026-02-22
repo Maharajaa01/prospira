@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/utils/supabase/client'
+import Footer from '@/components/Footer'
 
 export default function DashboardClient({ initialAttendees }: { initialAttendees: any[] }) {
     const [attendees, setAttendees] = useState(initialAttendees)
@@ -147,7 +148,7 @@ export default function DashboardClient({ initialAttendees }: { initialAttendees
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex flex-col gap-1">
                     <h2 className="text-2xl font-bold">All Attendees</h2>
                     <div className="flex items-center gap-2 text-[10px] text-zinc-500 uppercase tracking-widest font-bold" suppressHydrationWarning>
@@ -155,12 +156,11 @@ export default function DashboardClient({ initialAttendees }: { initialAttendees
                         Last Sync: {lastFetchTime}
                     </div>
                 </div>
-                <div className="flex items-center gap-3">
-
+                <div className="flex flex-wrap items-center gap-3">
                     <select
                         value={selectedCompany}
                         onChange={(e) => setSelectedCompany(e.target.value)}
-                        className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:bg-white/10 transition-colors [&>option]:bg-zinc-900 outline-none"
+                        className="flex-1 sm:flex-none rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:bg-white/10 transition-colors [&>option]:bg-zinc-900 outline-none"
                     >
                         <option value="all">All Companies</option>
                         {companies.map(c => (
@@ -170,7 +170,7 @@ export default function DashboardClient({ initialAttendees }: { initialAttendees
 
                     <button
                         onClick={exportToCSV}
-                        className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium hover:bg-white/10 transition-colors"
+                        className="flex-1 sm:flex-none rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium hover:bg-white/10 transition-colors"
                     >
                         Export CSV
                     </button>
@@ -221,8 +221,8 @@ export default function DashboardClient({ initialAttendees }: { initialAttendees
 
             {/* Live Notification Toast - Professional UI */}
             {notification && (
-                <div key={notification.id} className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-right-8 fade-in duration-500">
-                    <div className="relative overflow-hidden flex items-start gap-4 rounded-xl border border-white/10 bg-zinc-900/95 p-4 pr-12 shadow-[0_8px_30px_rgb(0,0,0,0.5)] backdrop-blur-2xl ring-1 ring-white/5 w-80">
+                <div key={notification.id} className="fixed bottom-6 right-6 left-6 sm:left-auto z-50 animate-in slide-in-from-right-8 fade-in duration-500">
+                    <div className="relative overflow-hidden flex items-start gap-4 rounded-xl border border-white/10 bg-zinc-900/95 p-4 pr-12 shadow-[0_8px_30px_rgb(0,0,0,0.5)] backdrop-blur-2xl ring-1 ring-white/5 w-full sm:w-80">
                         {/* Glow effect */}
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500" />
 

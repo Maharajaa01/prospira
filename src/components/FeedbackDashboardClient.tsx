@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { createClient } from '@/utils/supabase/client'
+import Footer from '@/components/Footer'
 
 export default function FeedbackDashboardClient({ initialFeedback }: { initialFeedback: any[] }) {
     const [feedbackFrames, setFeedbackFrames] = useState(initialFeedback)
@@ -136,7 +137,7 @@ export default function FeedbackDashboardClient({ initialFeedback }: { initialFe
 
     return (
         <div className="space-y-6">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="flex flex-col gap-1">
                     <h2 className="text-2xl font-bold">All Feedback</h2>
                     <div className="flex items-center gap-2 text-[10px] text-zinc-500 uppercase tracking-widest font-bold" suppressHydrationWarning>
@@ -144,11 +145,10 @@ export default function FeedbackDashboardClient({ initialFeedback }: { initialFe
                         Last Sync: {lastFetchTime}
                     </div>
                 </div>
-                <div className="flex gap-3 items-center">
-
+                <div className="flex flex-wrap items-center gap-3">
                     <button
                         onClick={exportToCSV}
-                        className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium hover:bg-white/10 transition-colors"
+                        className="flex-1 sm:flex-none rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium hover:bg-white/10 transition-colors"
                     >
                         Export CSV
                     </button>
@@ -201,8 +201,8 @@ export default function FeedbackDashboardClient({ initialFeedback }: { initialFe
 
             {/* Live Notification Toast - Professional UI */}
             {notification && (
-                <div key={notification.id} className="fixed bottom-6 right-6 z-50 animate-in slide-in-from-right-8 fade-in duration-500">
-                    <div className="relative overflow-hidden flex items-start gap-4 rounded-xl border border-white/10 bg-zinc-900/95 p-4 pr-12 shadow-[0_8px_30px_rgb(0,0,0,0.5)] backdrop-blur-2xl ring-1 ring-white/5 w-80">
+                <div key={notification.id} className="fixed bottom-6 right-6 left-6 sm:left-auto z-50 animate-in slide-in-from-right-8 fade-in duration-500">
+                    <div className="relative overflow-hidden flex items-start gap-4 rounded-xl border border-white/10 bg-zinc-900/95 p-4 pr-12 shadow-[0_8px_30px_rgb(0,0,0,0.5)] backdrop-blur-2xl ring-1 ring-white/5 w-full sm:w-80">
                         {/* Glow effect */}
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500" />
 

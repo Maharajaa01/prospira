@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { createClient } from '@/utils/supabase/client'
+import Footer from '@/components/Footer'
 
 export default function AttendancePage() {
     const supabase = createClient()
@@ -234,6 +235,7 @@ export default function AttendancePage() {
                     </button>
                 </form>
             </div>
+            <Footer />
         </div>
     )
 }

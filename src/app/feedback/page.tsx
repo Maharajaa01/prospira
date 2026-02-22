@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { createClient } from '@/utils/supabase/client'
 import { useRouter } from 'next/navigation'
+import Footer from '@/components/Footer'
 
 export default function FeedbackPage() {
     const router = useRouter()
@@ -204,6 +205,7 @@ export default function FeedbackPage() {
                     </button>
                 </form>
             </div>
+            <Footer />
         </div>
     )
 }

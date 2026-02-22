@@ -5,6 +5,7 @@ import DashboardClient from '@/components/DashboardClient'
 import FeedbackDashboardClient from '@/components/FeedbackDashboardClient'
 import ManageCompaniesClient from '@/components/ManageCompaniesClient'
 import LiveStatsClient from '@/components/LiveStatsClient'
+import Footer from '@/components/Footer'
 
 export default async function Home() {
   const cookieStore = await cookies()
@@ -74,7 +75,7 @@ export default async function Home() {
             <img src="/images/logo.png" alt="Prospira Logo" className="h-[40px] w-auto object-contain" />
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-xs uppercase tracking-widest text-zinc-500 font-bold">Session Active</span>
+            {/* <span className="text-xs uppercase tracking-widest text-zinc-500 font-bold">Session Active</span> */}
             <form action="/auth/logout" method="POST">
               <button className="rounded-full bg-white/5 px-4 py-1.5 text-xs font-semibold hover:bg-white/10 transition-colors">Sign Out</button>
             </form>
@@ -119,9 +120,7 @@ export default async function Home() {
         </div>
       </main>
 
-      <footer className="mt-auto py-8 text-center text-[10px] uppercase tracking-[0.2em] text-zinc-600">
-        &copy; 2026 Prospira Dashboard &bull; Intelligence System
-      </footer>
+      <Footer />
     </div>
   )
 }

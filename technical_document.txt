@@ -1,0 +1,59 @@
+Prospira Technical Documentation
+1. Overview
+Prospira is a high-performance event management system designed for seamless guest check-ins, real-time feedback collection, and comprehensive admin oversight. It features a premium, cinematic "Pro Max" aesthetic with a focus on dark-mode excellence and mobile responsiveness.
+
+2. Technology Stack
+Core Frameworks
+Frontend: Next.js 16 (App Router)
+UI Library: React 19
+Backend-as-a-Service: Supabase (PostgreSQL, Realtime, SSR)
+Styling & Design
+Styling: Tailwind CSS 4
+Theme: Cinematic Dark ("Pro Max")
+Visuals: Glassmorphism, smooth animations (animate-in), and high-contrast typography.
+Data Handling & State
+State Management: React Hooks (useState, useEffect, useRef).
+Realtime Updates: Hybrid approach using Supabase Realtime Subscriptions and robust polling logic for reliability.
+Exporting: Fast CSV generation using browser-side blob processing.
+3. System Architecture
+Authentication
+Protected admin routes managed via Supabase Auth.
+Session-based access for the dashboard.
+Custom logout flow in src/app/auth/logout.
+Data Layer
+Supabase Client: Standardized client/server initialization in src/utils/supabase.
+SSR Integration: Next.js Server Components for initial data fetching to ensure fast First Contentful Paint.
+Component Structure
+Client Components: Used for all interactive forms and live-updating dashboards (src/components/*Client.tsx).
+Shared Components: Reusable entities like Footer.tsx for consistent branding.
+4. Key Features
+📋 Guest Attendance (/attendance)
+Support for multi-guest check-in in a single submission.
+Dynamic company/organization selection.
+Automatic timestamping in UTC+8 (KL/Singapore).
+💬 Feedback System (/feedback)
+Post-event experience ratings.
+Integrated contact and company details within feedback entries.
+"🎉 Thank You" screen with reset functionality.
+🛡️ Admin Dashboard (Home /)
+Live Attendee Monitor: Real-time list of check-ins with "Last Sync" tracking.
+Feedback Dashboard: Live feed of incoming attendee thoughts.
+Company Management: CRUD operations for the company list used system-wide.
+Live Statistics: Real-time guest counts and unique company attendance.
+Audio Notifications: High-quality audio alerts for new submissions with "Audio Unlock" logic to bypass browser restrictions.
+5. Development & Deployment
+Local Development
+Clone the repository.
+Install dependencies: npm install.
+Set up environment variables in .env.local (Supabase URL/Key).
+Run dev server: npm run dev.
+Reliability & Compatibility
+Hydration Hardening: Specialized suppressHydrationWarning implementation across all forms to protect against browser extensions and Google Chrome Autofill.
+Responsive Design: Mobile-first architecture with stacking headers and scrollable tables for small-screen management.
+6. Branding
+Entity: Miracles Event Management
+Logo: Managed via public/images/logo.png
+Aesthetic: Premium, Elite, Cinematic.
+
+Comment
+Ctrl+Alt+M

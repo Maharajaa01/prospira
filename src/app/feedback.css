@@ -1,0 +1,5 @@
+@layer utilities {
+  .peer-checked\:border-indigo-500:has(+ input:checked) {
+    border-color: #6366f1;
+  }
+}

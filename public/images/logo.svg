@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 150" width="500" height="150">
+  <defs>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#a1a1aa" />
+    </linearGradient>
+    <linearGradient id="iconGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+  </defs>
+  
+  <path d="M 50,35 L 85,75 L 50,115 L 15,75 Z" fill="url(#iconGrad)" />
+  <path d="M 65,50 L 85,75 L 65,100 L 45,75 Z" fill="#ffffff" opacity="0.4" />
+
+  <text x="120" y="95" font-family="'Inter', 'Helvetica Neue', sans-serif" font-size="64" font-weight="900" letter-spacing="4" fill="url(#textGrad)">PROSPIRA</text>
+</svg>
